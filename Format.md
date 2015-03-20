@@ -192,10 +192,9 @@ C:\\My Folder\<t> (<y>)
 
 Format | Result
 ------------ | ------------- 
-`<t> (<y>)` | Avatar (2009)
-`<t> (<rt>min) IMDB ID <tt:d> (<ra>)` | Jurassic Park (127min) IMDB ID 107290 (4.0)
-`[<g1>] <t> (<ot>)` | [Action] Ip Man (葉問)
-`<t>_[<d1>] (<a>) <vr> <vd:u>` | Pitch Black_[David Twohy] (Vin Diesel, Radha Mitchell, Cole Hauser) 1280X544 SD
-`<t> (<y>) - <ot:u> [<vc>] {<att1>} {<att2>}` | Avatar (2009) - AVATAR [X264] {English Dts 1509Kbps} {French Dts 755Kbps}
+`<t> <(<y>)>` | Avatar (2009)
+`<t> <(<rt>min)> <IMDB ID <tt:d>> <(<ra>)>` | Jurassic Park (127min) IMDB ID 107290 (4.0)
+`<[<g1>]> <t> <(<ot>)>` | [Action] Ip Man (葉問)
+
 
 
