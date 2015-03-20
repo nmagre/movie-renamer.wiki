@@ -48,7 +48,7 @@ Tag | Description | Example
 `<a>` | Actor | Tim Robbins, Morgan Freeman, Bob Gunton
 `<c>` | Country | USA
 
-### Tag optional
+### Tag mediainfo (optional)
 
 You can have more **tags** if you install [mediainfo](https://mediaarea.net/en/MediaInfo) library
 
@@ -67,7 +67,6 @@ Tag | Description | Example
 `<vcf>` | Video container format | Matroska
 
 
-
 Tag multiple values | Description | Example
 ------------ | ------------- | -------------
 `<ac>` | Audio codec | DTS, DTS
@@ -79,6 +78,25 @@ Tag multiple values | Description | Example
 `<stt>` | Subtitle title | Français
 `<stl>` | Subtitle language | fr
 
+### Tag option
+
+There are some option that you can use on a **tag** with the following syntax `<X:options>`, delimiter for option is `:` and you can add one or more option after it.  
+
+for example I want title `<t>` in UPPERCASE and only with words character
+
+```
+<t:uw>
+```
+Option | Description | Example
+------------ | ------------- | -------------
+`i` | Ignore case, value will be return as is |
+`u` | UPPERCASE | THE SHAWSHANK REDEMPTION
+`l` | lowercase | the shawshank redemption
+`f` | First letter uppercase | The shawshank redemption
+`w` | Keep only word character
+`d` | Keep only digit character
+
+Option is useful in many cases for example you want imdb id, with default settings you will have *Tt0111161* which is not nice, with option you can make it UPPERCASE `<tt:u>` *TT0111161* or lowercase `<tt:l>` *tt0111161* or even remove "tt" `<tt:d>` *0111161*
 
 ## Expression    
 
