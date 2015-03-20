@@ -146,7 +146,7 @@ For not equals to *1080*
 ```
 The left part is return (`vh` **tag**), so if you want to have *1080* when it's not *1080* `<1080!=<vh>>` (yes this example has no sens) 
 
-You can also make comparison in a "normal" way (preceding example is the shortest way) but you need to have an **expression** to do that
+You can also make comparison in a "normal" way (preceding example is the shortest way) but you need to use an **expression** to do that
 
 With the same example as before
 
@@ -160,11 +160,42 @@ You can do it like this `<vh=1080><vh=720>` but it's not really practical, which
 
 ### Array
 
-An **array* start begins with pipe `|` and end with pipe `|` and values are separated by `,`.  
+An **array** start begins with pipe `|` and end with pipe `|` and values are separated by `,`.  
 If there are something after the last pipe it will be removed and **array** works only on the right side.
 
 Then `<vh=1080><vh=720>` become `<vh=|720,1080|>`, wow so nice but I want *720p* and *1080* and if I add a *p* after `=` if it's an *array* it will be removed and it's is a **tag** or a **string** it will be used in comparison.
 
-you just need to use an **expression** `<<vh=|720,1080|>p>`
+You just need to use an **expression** `<<vh=|720,1080|>p>`
+
+## Folder
+
+You can create a folder with the **format**, you just need to add a `/` or `\` depending on your operating system.
+
+E.g : 
+
+```
+<t>/<t> (<y>)
+<t>\<t> (<y>)
+```
+You can have multiple folder and named as you like.  
+Absolute and relative path works too.
+
+E.g :
+
+```
+C:\\My Folder\<t> (<y>)
+../../My Folder/<t> (<y>)
+```
+
+## Format example
+
+
+Format | Result
+------------ | ------------- 
+`<t> (<y>)` | Avatar (2009)
+`<t> (<rt>min) IMDB ID <tt:d> (<ra>)` | Jurassic Park (127min) IMDB ID 107290 (4.0)
+`[<g1>] <t> (<ot>)` | [Action] Ip Man (葉問)
+`<t>_[<d1>] (<a>) <vr> <vd:u>` | Pitch Black_[David Twohy] (Vin Diesel, Radha Mitchell, Cole Hauser) 1280X544 SD
+`<t> (<y>) - <ot:u> [<vc>] {<att1>} {<att2>}` | Avatar (2009) - AVATAR [X264] {English Dts 1509Kbps} {French Dts 755Kbps}
 
 
