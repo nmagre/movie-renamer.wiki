@@ -123,9 +123,48 @@ The Matrix.mkv
 *Trailing space will be removed with default option so instead of `<t>< (<y>)>` you can use `<t> <(<y>)>`*
 
 Our file look nice now due to `< (<y>)>` **expression**  
-This expression have 3 part ` (` , tag `<y>` and `)` and remember
+This expression have 3 parts ` (` , `<y>` and `)` and remember
 
 > if the first **tag** or **expression** encountered return nothing then nothing is returned
 
+So if tag `<y>` is not empty then ` (` and `) are return too, otherwise nothing is return.
+
+## Compare
+
+Sometimes you will want to display a **tag** or a string only if **tag** value is equal or not equals to *something*. To do that you can use `=` for equals and `!=` for not equals.  
+**Compare** will compare all what is before `=` or `!=` and all what is after, so if you add other **tag** or text it will be included in comparison.
+ 
+For example you want to display video height `<vh>` only if it is *1080*. 
+
+```
+<vh=1080>
+```
+For not equals to *1080* 
+
+```
+<vh!=1080>
+```
+The left part is return (`vh` **tag**), so if you want to have *1080* when it's not *1080* `<1080!=<vh>>` (yes this example has no sens) 
+
+You can also make comparison in a "normal" way (preceding example is the shortest way) but you need to have an **expression** to do that
+
+With the same example as before
+
+```
+<<vh>=1080>
+```
+This will return exactly the same thing.
+
+Well, I'm happy but I want that for *720* and *1080*, How I can do ?  
+You can do it like this `<vh=1080><vh=720>` but it's not really practical, which is why **compare** have an array feature.
+
+### Array
+
+An **array* start begins with pipe `|` and end with pipe `|` and values are separated by `,`.  
+If there are something after the last pipe it will be removed and **array** works only on the right side.
+
+Then `<vh=1080><vh=720>` become `<vh=|720,1080|>`, wow so nice but I want *720p* and *1080* and if I add a *p* after `=` if it's an *array* it will be removed and it's is a **tag** or a **string** it will be used in comparison.
+
+you just need to use an **expression** `<<vh=|720,1080|>p>`
 
 
